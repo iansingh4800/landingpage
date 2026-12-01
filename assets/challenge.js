@@ -9,9 +9,15 @@
   if (!root) return;
 
   // nourtrades.com/challenge is rewritten to the home page (vercel.json).
-  // Show the canonical URL with the anchor and keep any UTM query string.
-  if (/^\/challenge\/?$/.test(location.pathname) && history.replaceState) {
-    history.replaceState(null, "", "/" + location.search + "#challenge");
+  // Show the canonical URL with the anchor, keep any UTM query string and
+  // scroll down to the section.
+  if (/^\/challenge\/?$/.test(location.pathname)) {
+    if (history.replaceState) history.replaceState(null, "", "/" + location.search + "#challenge");
+    var jump = function () {
+      root.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    jump();
+    window.addEventListener("load", jump);
   }
 
   var TZ = "America/New_York";

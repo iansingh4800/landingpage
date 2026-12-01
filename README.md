@@ -15,9 +15,9 @@ A static sales page for the StockHours Signals Chat, with the Vanquish Trader (c
 | No FAQ or objection handling | 9-question FAQ, starting with "Is it worth $249 a month?" and "Is this for beginners?" |
 | No sticky button on phones; on phones the plan picker comes after the description | Sticky price + Join bar; the plan builder comes before the comparison table |
 
-## December 2026 challenge (temporary, top of the home page)
+## December 2026 challenge (temporary)
 
-The `#challenge` section is the first thing on the page until the challenge ends (Dec 31, 2026, 4:00 PM ET). `nourtrades.com/challenge` (for ManyChat) is rewritten to the home page in `vercel.json`; the page then shows `/#challenge` in the address bar and keeps any UTM params.
+A slim banner at the very top of the page explains the challenge in one line and jumps to the `#challenge` section, which sits right after the hero and ticker. The StockHours hero stays the first screen. Runs until Dec 31, 2026, 4:00 PM ET. `nourtrades.com/challenge` (for ManyChat) is rewritten to the home page in `vercel.json`; the page then shows `/#challenge` in the address bar, keeps any UTM params and scrolls straight to the section. The phone sticky bar hides while the section is on screen.
 
 | File | What it holds |
 | --- | --- |
@@ -25,7 +25,6 @@ The `#challenge` section is the first thing on the page until the challenge ends
 | `assets/challenge-data.js` | The only code that reads the data (`window.ChallengeData.load()`); swap the JSON for an API or Google Sheet here |
 | `assets/challenge.js` | Countdown, `/challenge` URL cleanup, leaderboards (tabs on phones, month and week toggle), prize ladder |
 | `assets/styles.css` | Block marked `December 2026 challenge` at the end |
-| `assets/img/og-challenge.jpg` | Share image for December |
 
 ### Updating the leaderboard
 
@@ -48,18 +47,20 @@ Edit `data/challenge.json` and deploy (or edit it on GitHub; Vercel redeploys on
 
 ### Reverting after the challenge
 
-1. `index.html`: delete everything between `DECEMBER 2026 CHALLENGE` and `END DECEMBER 2026 CHALLENGE`, change the hero's `<h2 class="h1">Trade with Nour</h2>` back to `<h1>`, remove the two `challenge*.js` script tags, and restore the title, description and OG tags from the `original:` comment in `<head>`.
+1. `index.html`: delete the `December 2026 challenge banner` link at the top of `<body>`, everything between `DECEMBER 2026 CHALLENGE` and `END DECEMBER 2026 CHALLENGE`, and the two `challenge*.js` script tags. Drop the last sentence of the meta description.
 2. `assets/styles.css`: delete the `December 2026 challenge` block at the end.
-3. Delete `assets/challenge.js`, `assets/challenge-data.js`, `data/` and `assets/img/og-challenge.jpg`, and remove the `/challenge` rewrite and `/data` header from `vercel.json` (or point `/challenge` at a results page).
+3. `assets/app.js`: remove `"challenge"` from the sticky bar's `watched` list.
+4. Delete `assets/challenge.js`, `assets/challenge-data.js` and `data/`, and remove the `/challenge` rewrite and `/data` header from `vercel.json` (or point `/challenge` at a results page).
 
 Or `git revert` the commit that added the challenge.
 
 ## Page order
 
-0. December 2026 challenge (`#challenge`), until Dec 31
+0. December challenge banner (links to `#challenge`), until Dec 31
 1. Proof bar (★ 4.9, 729 reviews)
 2. Hero: headline, video, Join button, price
 3. Ticker of member wins
+3a. December 2026 challenge (`#challenge`), until Dec 31
 4. What a signal looks like (Nour's posts)
 5. Your day inside StockHours (timeline)
 6. One member, 23 days, $7,100 (statement)

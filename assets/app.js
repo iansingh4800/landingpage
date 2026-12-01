@@ -346,7 +346,8 @@
   /* ---------- sticky CTA (phones): show once the hero CTA scrolls away,
      hide again while the offer card or closing CTA is on screen ---------- */
   var sticky = document.getElementById("sticky-cta");
-  var watched = ["hero-cta", "offer-cta", "vq-cta", "free-cta", "closing-cta"]
+  // "challenge" = December 2026 challenge section; remove it from this list after the challenge.
+  var watched = ["hero-cta", "challenge", "offer-cta", "vq-cta", "free-cta", "closing-cta"]
     .map(function (id) {
       return document.getElementById(id);
     })
