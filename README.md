@@ -15,8 +15,48 @@ A static sales page for the StockHours Signals Chat, with the Vanquish Trader (c
 | No FAQ or objection handling | 9-question FAQ, starting with "Is it worth $249 a month?" and "Is this for beginners?" |
 | No sticky button on phones; on phones the plan picker comes after the description | Sticky price + Join bar; the plan builder comes before the comparison table |
 
+## December 2026 challenge (temporary, top of the home page)
+
+The `#challenge` section is the first thing on the page until the challenge ends (Dec 31, 2026, 4:00 PM ET). `nourtrades.com/challenge` (for ManyChat) is rewritten to the home page in `vercel.json`; the page then shows `/#challenge` in the address bar and keeps any UTM params.
+
+| File | What it holds |
+| --- | --- |
+| `data/challenge.json` | **All** leaderboard and prize data: `endsAt`, `updatedAt`, `weeks`, `single`, `total`, `prizes` |
+| `assets/challenge-data.js` | The only code that reads the data (`window.ChallengeData.load()`); swap the JSON for an API or Google Sheet here |
+| `assets/challenge.js` | Countdown, `/challenge` URL cleanup, leaderboards (tabs on phones, month and week toggle), prize ladder |
+| `assets/styles.css` | Block marked `December 2026 challenge` at the end |
+| `assets/img/og-challenge.jpg` | Share image for December |
+
+### Updating the leaderboard
+
+Edit `data/challenge.json` and deploy (or edit it on GitHub; Vercel redeploys on push). The file is served with a 60 second CDN cache.
+
+```json
+"updatedAt": "2026-12-08T17:00:00-05:00",
+"single": {
+  "month": [{ "rank": 1, "handle": "@trader", "amount": 12580 }],
+  "weeks": { "w1": [], "w2": [{ "rank": 1, "handle": "@trader", "amount": 12580 }], "w3": [], "w4": [] }
+},
+"total": { "month": [], "weeks": { "w1": [], "w2": [], "w3": [], "w4": [] } }
+```
+
+- Use only approved payouts from Vanquish data. `amount` is plain USD (cents are dropped on screen). Only the top 10 by `rank` show.
+- `updatedAt` is ISO time with the ET offset (`-05:00`); it shows as "Last updated ... ET".
+- Prize `value` strings starting with `TODO` show as "To be announced". Replace them with the retail value (for example `"$1,500"`).
+- An empty list shows "First payouts land soon. Check back after the close."
+- To use a Google Sheet or an API instead, change `SOURCE` / `fetchRaw()` in `assets/challenge-data.js` to return the same shape.
+
+### Reverting after the challenge
+
+1. `index.html`: delete everything between `DECEMBER 2026 CHALLENGE` and `END DECEMBER 2026 CHALLENGE`, change the hero's `<h2 class="h1">Trade with Nour</h2>` back to `<h1>`, remove the two `challenge*.js` script tags, and restore the title, description and OG tags from the `original:` comment in `<head>`.
+2. `assets/styles.css`: delete the `December 2026 challenge` block at the end.
+3. Delete `assets/challenge.js`, `assets/challenge-data.js`, `data/` and `assets/img/og-challenge.jpg`, and remove the `/challenge` rewrite and `/data` header from `vercel.json` (or point `/challenge` at a results page).
+
+Or `git revert` the commit that added the challenge.
+
 ## Page order
 
+0. December 2026 challenge (`#challenge`), until Dec 31
 1. Proof bar (★ 4.9, 729 reviews)
 2. Hero: headline, video, Join button, price
 3. Ticker of member wins

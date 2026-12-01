@@ -1,0 +1,75 @@
+{
+  "endsAt": "2026-12-31T16:00:00-05:00",
+  "updatedAt": null,
+  "weeks": [
+    {
+      "id": "w1",
+      "label": "Dec 1 to 4",
+      "start": "2026-12-01",
+      "end": "2026-12-04"
+    },
+    {
+      "id": "w2",
+      "label": "Dec 7 to 11",
+      "start": "2026-12-07",
+      "end": "2026-12-11"
+    },
+    {
+      "id": "w3",
+      "label": "Dec 14 to 18",
+      "start": "2026-12-14",
+      "end": "2026-12-18"
+    },
+    {
+      "id": "w4",
+      "label": "Dec 21 to 31",
+      "start": "2026-12-21",
+      "end": "2026-12-31"
+    }
+  ],
+  "single": {
+    "month": [],
+    "weeks": {
+      "w1": [],
+      "w2": [],
+      "w3": [],
+      "w4": []
+    }
+  },
+  "total": {
+    "month": [],
+    "weeks": {
+      "w1": [],
+      "w2": [],
+      "w3": [],
+      "w4": []
+    }
+  },
+  "prizes": [
+    {
+      "place": "Weekly winners",
+      "prize": "Each week’s leader on both boards: a Vanquish account plus a 1 on 1 with Nour",
+      "value": "TODO: retail value of the weekly prize"
+    },
+    {
+      "place": "2nd",
+      "prize": "Vanquish account plus a 1 on 1 with Nour",
+      "value": "TODO: retail value of the 2nd place prize"
+    },
+    {
+      "place": "3rd",
+      "prize": "Vanquish account plus 3 months in StockHours",
+      "value": "TODO: retail value of the 3rd place prize"
+    },
+    {
+      "place": "4th to 5th",
+      "prize": "Vanquish reset credits plus 2 months in StockHours",
+      "value": "TODO: retail value of the 4th to 5th place prize"
+    },
+    {
+      "place": "6th to 10th",
+      "prize": "Vanquish reset credits plus 1 month in StockHours",
+      "value": "TODO: retail value of the 6th to 10th place prize"
+    }
+  ]
+}

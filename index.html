@@ -3,13 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- December 2026 challenge meta. After the challenge, restore the originals kept in the comment below. -->
+    <title>$100,000 in cash and prizes: Nour's December Vanquish challenge</title>
+    <meta name="description" content="December 2026 on Vanquish: $10,000 for the biggest single payout, $10,000 for the most total payouts and $80,000 in prizes for weekly leaders. Ends Dec 31 at 4:00 PM ET." />
+    <!-- original:
     <title>StockHours: Trade Alongside Nour</title>
     <meta name="description" content="Live trade alerts from Nour with the exact entry, target and stop. Pre-market analysis every morning, live signals all day, a lesson every night at 8pm ET. Signals Chat from $249/mo." />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta property="og:type" content="website" />
     <meta property="og:title" content="Trade with Nour · StockHours" />
     <meta property="og:description" content="Live alerts with the exact entry, target and stop. 4.9★ from 729 reviews on Whop." />
     <meta property="og:image" content="/assets/img/og.jpg" />
+    -->
+    <link rel="canonical" href="https://nourtrades.com/" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nourtrades.com/" />
+    <meta property="og:title" content="$100,000 in cash and prizes this December" />
+    <meta property="og:description" content="$10,000 for the biggest single Vanquish payout, $10,000 for the most total payouts, $80,000 in prizes for weekly leaders. Ends Dec 31 at 4:00 PM ET." />
+    <meta property="og:image" content="https://nourtrades.com/assets/img/og-challenge.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="December 2026: $100,000 in cash and prizes for Vanquish traders" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -32,6 +45,149 @@
   <body>
     <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=881783226132391&ev=PageView&noscript=1" /></noscript>
 
+    <!-- ======================= DECEMBER 2026 CHALLENGE (remove this block after the challenge; see README) ======================= -->
+    <section class="ch" id="challenge" aria-labelledby="ch-title">
+      <div class="wrap">
+        <div class="ch__hero">
+          <p class="ch__eyebrow"><span class="ch__dot" aria-hidden="true"></span>December 2026</p>
+          <h1 class="h1 ch__title" id="ch-title"><span class="mark">$100,000</span> in cash and prizes</h1>
+          <p class="hero__sub ch__sub">Biggest single payout on Vanquish this month gets $10,000 from me. Most total payouts gets $10,000. $80,000 more for every week's leaders and the top of the board.</p>
+
+          <div class="ch__clock" data-ch-clock data-ends="2026-12-31T16:00:00-05:00">
+            <div data-ch-live>
+              <p class="ch__clock-label">Ends Dec 31, 2026 at 4:00 PM ET</p>
+              <ol class="clock" data-ch-units aria-hidden="true">
+                <li><b data-u="d">0</b><span>days</span></li>
+                <li><b data-u="h">00</b><span>hours</span></li>
+                <li><b data-u="m">00</b><span>min</span></li>
+                <li><b data-u="s">00</b><span>sec</span></li>
+              </ol>
+              <noscript><style>.clock { display: none !important; }</style></noscript>
+            </div>
+            <p class="ch__closed" data-ch-closed hidden>Challenge closed. Final results below.</p>
+          </div>
+          <script>
+            /* Fill the countdown before first paint (no layout shift); assets/challenge.js keeps it ticking. */
+            (function (c) {
+              var left = Date.parse(c.getAttribute("data-ends")) - Date.now();
+              if (left <= 0) { c.querySelector("[data-ch-live]").hidden = true; c.querySelector("[data-ch-closed]").hidden = false; return; }
+              var s = Math.floor(left / 1000), p = function (n) { return n < 10 ? "0" + n : String(n); };
+              var v = { d: String(Math.floor(s / 86400)), h: p(Math.floor((s % 86400) / 3600)), m: p(Math.floor((s % 3600) / 60)), s: p(s % 60) };
+              for (var k in v) c.querySelector('[data-u="' + k + '"]').textContent = v[k];
+            })(document.currentScript.previousElementSibling);
+          </script>
+
+          <div class="cta-row ch__cta">
+            <a class="btn btn--xl" href="https://www.vanquishtrader.co/nour/" target="_blank" rel="noopener" data-vq>Get on Vanquish (code NOUR, 20% off) <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost ch__ghost" href="https://whop.com/checkout/plan_mld8tXwkqeKZY" target="_blank" rel="noopener">Join the free Discord</a>
+          </div>
+          <p class="facts">Vanquish is the firm Nour helped build. Payouts are counted from Vanquish data.</p>
+
+          <ul class="ch__prizes">
+            <li><b>$10,000</b><span class="ch__prize-kind">cash</span><span>Highest single Vanquish payout in December</span></li>
+            <li><b>$10,000</b><span class="ch__prize-kind">cash</span><span>Highest total Vanquish payouts in December</span></li>
+            <li><b>$80,000</b><span class="ch__prize-kind">in prizes</span><span>Vanquish accounts, reset credits, 1 on 1s with Nour and months in StockHours for weekly leaders and places 2 to 10 on both boards</span></li>
+          </ul>
+        </div>
+
+        <!-- leaderboards: data from data/challenge.json via assets/challenge-data.js -->
+        <div class="ch__board-head">
+          <div>
+            <h2 class="h3">The leaderboard</h2>
+            <p class="ch__updated" data-ch-updated>Last updated: no approved payouts posted yet</p>
+          </div>
+          <div class="ch__toggles" data-ch-period hidden>
+            <div class="seg" role="group" aria-label="Leaderboard period">
+              <button type="button" class="seg__btn" data-period="month" aria-pressed="true">This month</button>
+              <button type="button" class="seg__btn" data-period="week" aria-pressed="false">This week</button>
+            </div>
+            <div class="seg seg--weeks" role="group" aria-label="Week" data-ch-weeks hidden></div>
+          </div>
+        </div>
+
+        <div class="ch__tabs" role="tablist" aria-label="Leaderboards" hidden>
+          <button type="button" role="tab" id="ch-tab-single" data-tab="single" aria-controls="ch-board-single" aria-selected="true">Biggest Single Payout</button>
+          <button type="button" role="tab" id="ch-tab-total" data-tab="total" aria-controls="ch-board-total" aria-selected="false" tabindex="-1">Total Payouts</button>
+        </div>
+        <div class="ch__boards" data-ch-boards>
+          <div class="board" id="ch-board-single" role="tabpanel" aria-labelledby="ch-tab-single" data-board="single">
+            <div class="board__top">
+              <h3 class="board__title">Biggest Single Payout</h3>
+              <span class="board__period" data-board-period>All of December</span>
+            </div>
+            <table class="board__table" hidden>
+              <caption class="sr">Biggest single Vanquish payout, top 10</caption>
+              <thead><tr><th scope="col">Rank</th><th scope="col">Trader</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="board__empty">First payouts land soon. Check back after the close.</p>
+          </div>
+          <div class="board" id="ch-board-total" role="tabpanel" aria-labelledby="ch-tab-total" data-board="total">
+            <div class="board__top">
+              <h3 class="board__title">Total Payouts</h3>
+              <span class="board__period" data-board-period>All of December</span>
+            </div>
+            <table class="board__table" hidden>
+              <caption class="sr">Total Vanquish payouts, top 10</caption>
+              <thead><tr><th scope="col">Rank</th><th scope="col">Trader</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="board__empty">First payouts land soon. Check back after the close.</p>
+          </div>
+        </div>
+        <p class="ch__disclaimer">Individual results, verified by Vanquish. Most traders do not pass an evaluation. Trading involves risk. Prize values listed at retail.</p>
+
+        <div class="ch__lower">
+          <div>
+            <h2 class="h3 ch__h">Prize ladder</h2>
+            <div class="table-wrap">
+              <table class="ladder">
+                <caption class="sr">Prizes on both leaderboards</caption>
+                <thead><tr><th scope="col">Place</th><th scope="col">Prize</th><th scope="col">Value</th></tr></thead>
+                <tbody data-ch-prizes>
+                  <tr><th scope="row">Weekly winners</th><td>Prize details load with the page</td><td class="ladder__value is-tba">To be announced</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h2 class="h3 ch__h">Rules</h2>
+            <div class="faq ch__rules">
+              <details>
+                <summary>What counts as total payouts?</summary>
+                <p>Every approved Vanquish payout you receive from Dec 1 to Dec 31, 2026, added together. The challenge closes Dec 31 at 4:00 PM ET.</p>
+              </details>
+              <details>
+                <summary>Do the normal Vanquish rules still apply?</summary>
+                <p>Yes. Every Vanquish rule applies, including drawdown and the consistency rule. A payout has to be approved by Vanquish to count.</p>
+              </details>
+              <details>
+                <summary>Where does the leaderboard come from?</summary>
+                <p>Straight from Vanquish payout data. Screenshots are not accepted and do not count.</p>
+              </details>
+              <details>
+                <summary>How do the weeks work?</summary>
+                <p>Weekly leaders are counted for Dec 1 to 4, Dec 7 to 11, Dec 14 to 18 and Dec 21 to 31, all in Eastern time.</p>
+              </details>
+              <details>
+                <summary>Can one trader win both $10,000 prizes?</summary>
+                <p>Yes. If the same trader has the biggest single payout and the most total payouts, they win both.</p>
+              </details>
+              <details>
+                <summary>Who is not eligible?</summary>
+                <p>Nour and his team are not eligible.</p>
+              </details>
+              <details>
+                <summary>When are winners contacted?</summary>
+                <p>Winners are contacted after Dec 31.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ======================= END DECEMBER 2026 CHALLENGE ======================= -->
+
     <a class="topbar" href="#receipts">
       <span class="topbar__live" aria-hidden="true"></span>
       <span><b>★ 4.9</b> from 729 reviews on Whop<span class="hide-sm"> · live alerts every market day</span></span>
@@ -46,7 +202,7 @@
             <span>StockHours</span>
           </div>
           <p class="kicker">From the youngest kid on Wall Street</p>
-          <h1 class="h1">Trade with <span class="mark">Nour</span>.</h1>
+          <h2 class="h1">Trade with <span class="mark">Nour</span>.</h2><!-- was <h1> before the December challenge -->
           <p class="hero__sub">
             Live alerts with the <strong>exact entry, target and stop</strong>, posted before the move.
             <span class="hide-sm">Pre-market analysis every morning, signals all day, and a live lesson every night at 8pm ET.</span>
@@ -780,6 +936,8 @@
       </div>
     </dialog>
 
+    <script src="/assets/challenge-data.js" defer></script>
+    <script src="/assets/challenge.js" defer></script>
     <script src="/assets/checkout.js" defer></script>
     <script src="/assets/app.js" defer></script>
   </body>
