@@ -439,14 +439,42 @@ a { color: inherit; }
 
 /* ======================= December 2026 challenge (banner + #challenge) =======================
    Remove this block together with the banner and section in index.html after the challenge. */
-.ch-banner { display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .55rem var(--gutter); background: var(--bg-2); border-bottom: 1px solid #ffd70059; color: var(--dim); text-decoration: none; font-size: .86rem; line-height: 1.35; }
-.ch-banner:hover { background: #1a1708; }
-.ch-banner b { color: var(--text); font-weight: 850; }
-.ch-banner__tag { flex: none; padding: .15rem .5rem; border-radius: 999px; background: var(--money); color: var(--ink); font-family: var(--mono); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.ch-banner__go { flex: none; color: var(--gold); font-weight: 800; white-space: nowrap; }
-.ch-banner__go span { display: inline-block; transition: transform .15s; }
-.ch-banner:hover .ch-banner__go span { transform: translateY(2px); }
-@media (max-width: 559px) { .ch-banner { gap: .5rem; padding: .5rem .8rem; font-size: .76rem; } .ch-banner__tag { display: none; } }
+.ch-banner {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: .9rem;
+  padding: .6rem var(--gutter); overflow: hidden; text-decoration: none; color: var(--dim); font-size: .9rem; line-height: 1.3;
+  background: radial-gradient(40% 180% at 50% 0%, #ffd70024, transparent 70%), linear-gradient(90deg, #0d1a12, #15130a 50%, #0d1a12);
+  border-bottom: 1px solid #ffd70066;
+}
+.ch-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, #ffd7001f 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%; animation: chsheen 5s ease-in-out infinite;
+}
+@keyframes chsheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+.ch-banner__tag {
+  flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .22rem .6rem .22rem .5rem; border-radius: 999px;
+  border: 1px solid #7fe3a659; background: #7fe3a614; color: var(--money);
+  font-family: var(--mono); font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.ch-banner__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--money); animation: chlive 1.8s infinite; }
+.ch-banner__text { min-width: 0; }
+.ch-banner__amt { color: var(--gold) !important; font-weight: 900; font-variation-settings: "wdth" 118; font-size: 1.12em; letter-spacing: .01em; margin-right: .15rem; }
+.ch-banner__go {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .8rem; border-radius: 8px;
+  background: var(--gold); color: var(--ink); box-shadow: 0 2px 0 var(--gold-2);
+  font-size: .74rem; font-weight: 900; font-variation-settings: "wdth" 112; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  transition: background-color .12s, transform .12s;
+}
+.ch-banner__arrow { display: inline-block; transition: transform .15s; }
+.ch-banner:hover .ch-banner__go { background: #ffe033; transform: translateY(-1px); }
+.ch-banner:hover .ch-banner__arrow { transform: translateY(2px); }
+@media (max-width: 559px) {
+  .ch-banner { gap: .5rem; padding: .5rem .75rem; font-size: .8rem; }
+  .ch-banner__tag { padding: 0; border: 0; background: none; font-size: 0; gap: 0; letter-spacing: 0; }
+  .ch-banner__text { white-space: nowrap; }
+  .ch-banner__go { padding: .3rem .55rem; font-size: .68rem; }
+}
+@media (max-width: 359px) { .ch-banner__text { white-space: normal; } }
 .ch { position: relative; padding: clamp(3rem, 8vw, 5.5rem) 0; background: var(--bg-2); border-block: 1px solid var(--line-2); overflow: hidden; }
 .ch::before { content: ""; position: absolute; top: -8rem; left: -10%; right: -10%; height: 60rem; pointer-events: none; background: radial-gradient(50% 50% at 50% 20%, #ffd7001f, transparent 70%); }
 .ch > .wrap { position: relative; }

@@ -116,6 +116,9 @@ To count purchases as Google Ads conversions, add a `send_to: "AW-226885992/<lab
 
 ## Deploy
 
+CSS and JS are cached by browsers for an hour, so `index.html` and `thanks.html` load them with a version tag (`styles.css?v=20261201`). When you change a CSS or JS file, bump that date in both files so visitors get the new version right away.
+
+
 1. Import this repo in Vercel (framework preset **Other**, no build command, output = repo root).
 2. Check a test purchase on the preview URL, then point nourtrades.com at it.
 
