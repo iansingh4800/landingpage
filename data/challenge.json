@@ -1,6 +1,6 @@
 {
   "endsAt": "2026-12-31T16:00:00-05:00",
-  "updatedAt": null,
+  "updatedAt": "2026-12-05T11:15:00-05:00",
   "weeks": [
     {
       "id": "w1",
@@ -28,18 +28,42 @@
     }
   ],
   "single": {
-    "month": [],
+    "month": [
+      {
+        "rank": 1,
+        "handle": "Andrew H.",
+        "amount": 6203.4
+      }
+    ],
     "weeks": {
-      "w1": [],
+      "w1": [
+        {
+          "rank": 1,
+          "handle": "Andrew H.",
+          "amount": 6203.4
+        }
+      ],
       "w2": [],
       "w3": [],
       "w4": []
     }
   },
   "total": {
-    "month": [],
+    "month": [
+      {
+        "rank": 1,
+        "handle": "Andrew H.",
+        "amount": 6203.4
+      }
+    ],
     "weeks": {
-      "w1": [],
+      "w1": [
+        {
+          "rank": 1,
+          "handle": "Andrew H.",
+          "amount": 6203.4
+        }
+      ],
       "w2": [],
       "w3": [],
       "w4": []
