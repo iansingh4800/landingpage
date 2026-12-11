@@ -575,3 +575,84 @@ a { color: inherit; }
   .ch .btn--xl { padding: 1.1rem 1.2rem; }
   .ch__ghost { padding: 1rem 1.2rem; }
 }
+
+/* ======================= Dec 11 funnel split: shared bits ======================= */
+/* Hero A/B: variant a by default; ?hero=b (html[data-hero="b"]) shows the clean alternate. */
+[data-variant="b"] { display: none !important; }
+html[data-hero="b"] [data-variant="a"] { display: none !important; }
+html[data-hero="b"] [data-variant="b"] { display: block !important; }
+
+/* homepage hero: the headline is longer than before */
+.h1--hero { font-size: clamp(2.6rem, 9vw, 6.2rem); }
+@media (max-width: 559px) { .h1--hero { font-size: clamp(2.1rem, 10vw, 2.7rem); } }
+
+/* top bar (single, links to /challenge) */
+.ch-banner > .ch-banner__dot { flex: none; }
+
+/* pricing builder without the comparison table */
+.join--solo { max-width: 36rem; margin-inline: auto; }
+@media (min-width: 940px) { .join--solo { grid-template-columns: 1fr !important; } }
+
+.fine--tight { margin-top: .6rem; }
+
+/* final CTA: small text link to Stock Hours Lite */
+.lite { margin: 1.4rem 0 0; font-size: .95rem; }
+.lite a { color: var(--dim); text-decoration: underline; text-decoration-color: #ffd70080; text-underline-offset: 3px; }
+.lite a:hover { color: var(--gold); }
+.faq p a { color: var(--gold); }
+
+/* text testimonial cards (no screenshots) */
+.tcard { margin: 0; padding: 1.2rem 1.2rem 1.3rem; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--line-2); text-align: left; }
+.quotes .tcard { break-inside: avoid; }
+.tcard__who { display: flex; align-items: center; gap: .65rem; font-size: .82rem; color: var(--dim); line-height: 1.35; }
+.tcard__who b { color: var(--gold); }
+.tcard__avatar { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffd7001f; box-shadow: inset 0 0 0 1.5px var(--gold); color: var(--gold); font-weight: 900; font-size: 1.05rem; }
+.tcard__quote { margin: .9rem 0 0; }
+.tcard__quote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--text); }
+.tcard__strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.1rem 0 0; padding: 0; }
+.tcards { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 900px) { .tcards { grid-template-columns: 1.5fr 1fr; align-items: start; } }
+.tcard--lead { box-shadow: 0 0 0 1.5px #ffd70080; }
+
+/* ======================= /challenge page ======================= */
+.chx-head { padding: .9rem 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.chx-head__brand { margin: 0; text-decoration: none; font-size: .95rem; }
+.ch--page { border-top: 0; padding-top: clamp(1.6rem, 5vw, 3.5rem); }
+.ch__section { margin-top: clamp(3rem, 8vw, 5rem); }
+.ch__section--board { margin-top: 0; }
+.ch__h2 { margin-bottom: 1.4rem; }
+.ch__h--ladder, .ch__h--more { margin: 2.2rem 0 1rem; font-size: clamp(1.2rem, 3vw, 1.6rem); }
+.ch--page .ch__prizes { margin-top: 0; }
+.ch--page .ch__clock { margin-top: 1.4rem; }
+.ch--page .ch__hero .facts { margin-top: .9rem; }
+.steps--plain li { padding-top: 3.6rem; }
+.steps--plain li::before { font-size: 3.4rem; }
+.steps--plain p { color: var(--text); font-size: 1.12rem; line-height: 1.45; }
+@media (min-width: 760px) { .steps--plain { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.ch__proof-intro { display: grid; gap: 1.2rem; align-items: center; }
+@media (min-width: 900px) { .ch__proof-intro { grid-template-columns: 1.3fr 1fr; gap: 2rem; } }
+.ch__proof-intro p { margin: 0; color: var(--dim); font-size: 1.06rem; }
+.ch__proof-intro .vq__facts { margin: 0; }
+.vq__cards--row { grid-template-columns: repeat(2, 1fr) !important; }
+.vq__cards--row li { grid-column: auto !important; }
+@media (min-width: 900px) { .vq__cards--row { grid-template-columns: repeat(4, 1fr) !important; } }
+.ch__final { text-align: center; }
+
+/* email capture */
+.signup { margin: 2.4rem auto 0; max-width: 34rem; padding: 1.3rem; border-radius: 16px; border: 1px solid var(--line-2); background: var(--card); text-align: left; }
+.signup[hidden] { display: none; }
+.signup__title { margin: 0; font-size: 1.05rem; font-weight: 850; }
+.signup__copy { margin: .4rem 0 0; color: var(--dim); font-size: .95rem; }
+.signup__row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.signup__input { flex: 1 1 14rem; min-height: 48px; padding: .7rem .9rem; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+.signup__input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.signup__btn { flex: 0 0 auto; min-height: 48px; padding: .7rem 1.1rem; border-radius: 10px; border: 0; background: transparent; box-shadow: inset 0 0 0 2px #ffd70099; color: var(--gold); font: inherit; font-weight: 850; cursor: pointer; }
+.signup__btn:hover { background: #ffd70014; }
+.signup__btn:disabled { opacity: .6; cursor: wait; }
+.signup__msg { margin: .6rem 0 0; min-height: 1.2em; font-size: .88rem; color: var(--dim); }
+.signup__msg.is-ok { color: var(--money); }
+@media (max-width: 559px) {
+  .signup__btn { flex: 1 1 100%; }
+  .ch--page { padding-top: 1.2rem; }
+}
+.ch__proof-intro .vq__facts { grid-template-columns: repeat(2, 1fr); }

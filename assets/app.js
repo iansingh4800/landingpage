@@ -1,4 +1,4 @@
-// Landing page interactions: video, receipts "see all", lightbox, plan builder
+// Page interactions (home and /challenge): video, lightbox, plan builder
 // (upsells), coupon copy, sticky bar and conversion tracking (Meta Pixel + Google Ads). Everything degrades to static content.
 (function () {
   "use strict";
@@ -6,7 +6,7 @@
   var hasIO = "IntersectionObserver" in window;
 
   /* ---------- tracking: Meta Pixel + Google Ads (both optional) ---------- */
-  var PLAN_VALUE = { signals: 249, "signals-3mo": 499.99, vip: 275, "vip-3mo": 549.99, free: 0 };
+  var PLAN_VALUE = { signals: 249, "signals-3mo": 499.99, vip: 275, "vip-3mo": 549.99 };
   function fb() {
     if (typeof window.fbq === "function") window.fbq.apply(null, arguments);
   }
@@ -16,13 +16,8 @@
   document.addEventListener("sh:checkout-open", function (e) {
     var item = e.detail && e.detail.item;
     var value = PLAN_VALUE[item] || 0;
-    if (item === "free") {
-      fb("track", "Lead", { content_name: "Free Discord" });
-      ga("event", "generate_lead", { item_id: item });
-    } else {
-      fb("track", "InitiateCheckout", { content_name: item, value: value, currency: "USD" });
-      ga("event", "begin_checkout", { value: value, currency: "USD", items: [{ item_id: item, price: value }] });
-    }
+    fb("track", "InitiateCheckout", { content_name: item, value: value, currency: "USD" });
+    ga("event", "begin_checkout", { value: value, currency: "USD", items: [{ item_id: item, price: value }] });
   });
   var purchased = {};
   document.addEventListener("sh:checkout-complete", function (e) {
@@ -30,15 +25,10 @@
     var id = (d.result && (d.result.paymentId || d.result.receiptId)) || d.plan;
     if (purchased[id]) return; // onComplete can repeat when a session is restored
     purchased[id] = true;
-    var item = { plan_mNqOeTtQdUwdI: "signals", plan_rJGyBGGeKU3xL: "signals-3mo", plan_gSHcTOO8Tepwk: "vip", plan_ZRJSPKXw7ttxY: "vip-3mo", plan_WafKE7MWvAvTm: "free" }[d.plan];
+    var item = { plan_mNqOeTtQdUwdI: "signals", plan_rJGyBGGeKU3xL: "signals-3mo", plan_gSHcTOO8Tepwk: "vip", plan_ZRJSPKXw7ttxY: "vip-3mo" }[d.plan];
     var value = PLAN_VALUE[item] || 0;
-    if (item === "free") {
-      fb("track", "CompleteRegistration", { content_name: "Free Discord" });
-      ga("event", "sign_up", { method: "free_discord" });
-    } else {
-      fb("track", "Purchase", { content_name: item, value: value, currency: "USD" });
-      ga("event", "purchase", { transaction_id: String(id), value: value, currency: "USD", items: [{ item_id: item, price: value }] });
-    }
+    fb("track", "Purchase", { content_name: item, value: value, currency: "USD" });
+    ga("event", "purchase", { transaction_id: String(id), value: value, currency: "USD", items: [{ item_id: item, price: value }] });
   });
   document.addEventListener("click", function (e) {
     var vq = e.target.closest && e.target.closest("[data-vq]");
@@ -117,20 +107,6 @@
         box.replaceChild(iframe, play);
       });
     })(videos[v]);
-  }
-
-  /* ---------- receipts: reveal the rest ---------- */
-  var more = document.querySelector("[data-show-more]");
-  if (more) {
-    more.addEventListener("click", function () {
-      var extra = document.querySelectorAll("[data-extra]");
-      for (var x = 0; x < extra.length; x++) extra[x].hidden = false;
-      if (extra[0]) {
-        var btn = extra[0].querySelector("button");
-        if (btn) btn.focus({ preventScroll: true });
-      }
-      more.parentNode.removeChild(more);
-    });
   }
 
   /* ---------- lightbox ---------- */
@@ -253,7 +229,7 @@
       );
       setText("algo-title", a ? "Algo added to your order" : "Add the Algo · +" + algoDelta + (q ? "" : "/month"));
       setText("algo-body", a ? "Tap to remove and go back to Signals only." : "Same algorithm Nour runs daily. Normally $49/mo on its own.");
-      setText("q-title", q ? "3-month plan locked in" : "Make it 3 months · Save " + save);
+      setText("q-title", q ? "3 month plan locked in" : "Make it 3 months · Save " + save);
       setText(
         "q-body",
         q
@@ -346,8 +322,7 @@
   /* ---------- sticky CTA (phones): show once the hero CTA scrolls away,
      hide again while the offer card or closing CTA is on screen ---------- */
   var sticky = document.getElementById("sticky-cta");
-  // "challenge" = December 2026 challenge section; remove it from this list after the challenge.
-  var watched = ["hero-cta", "challenge", "offer-cta", "vq-cta", "free-cta", "closing-cta"]
+  var watched = ["hero-cta", "offer-cta", "closing-cta"]
     .map(function (id) {
       return document.getElementById(id);
     })

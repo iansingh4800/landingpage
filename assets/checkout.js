@@ -14,7 +14,6 @@
     plan_rJGyBGGeKU3xL: { name: "Signals Chat · 3 Months", item: "signals-3mo" }, // $499.99 / 3 months
     plan_gSHcTOO8Tepwk: { name: "VIP Bundle · Monthly", item: "vip" }, // $275/mo (signals + algo)
     plan_ZRJSPKXw7ttxY: { name: "VIP Bundle · 3 Months", item: "vip-3mo" }, // $549.99 / 3 months
-    plan_WafKE7MWvAvTm: { name: "Free Discord", item: "free" }, // $0
   };
   var DEFAULT_PLAN = "plan_mNqOeTtQdUwdI";
   var SDK_WAIT_MS = 12000;

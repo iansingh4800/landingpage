@@ -1,4 +1,4 @@
-// December challenge: countdown, /challenge path, leaderboards (tabs on phones,
+// December challenge page (/challenge): countdown, leaderboards (tabs on phones,
 // month / week toggle) and the prize ladder. Reads data only through
 // window.ChallengeData (assets/challenge-data.js). Without JS the section still
 // shows the headline, CTAs, end date, empty boards, disclaimer and rules.
@@ -7,18 +7,6 @@
 
   var root = document.getElementById("challenge");
   if (!root) return;
-
-  // nourtrades.com/challenge is rewritten to the home page (vercel.json).
-  // Show the canonical URL with the anchor, keep any UTM query string and
-  // scroll down to the section.
-  if (/^\/challenge\/?$/.test(location.pathname)) {
-    if (history.replaceState) history.replaceState(null, "", "/" + location.search + "#challenge");
-    var jump = function () {
-      root.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    jump();
-    window.addEventListener("load", jump);
-  }
 
   var TZ = "America/New_York";
   var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, minimumFractionDigits: 0 });

@@ -1,30 +1,39 @@
 # StockHours landing page (nourtrades.com)
 
-A static sales page for the StockHours Signals Chat, with the Vanquish Trader (code NOUR) offer and the free Discord as fallbacks. Checkout runs inside the page through Whop's embedded checkout. There's no build step.
+Two static pages, each with one primary button. There's no build step.
 
-## What changed from the current nourtrades.com
+| Route | File | Job | Primary button |
+| --- | --- | --- | --- |
+| `/` | `index.html` | Sell the StockHours Signals Chat | Join the Signals Chat · $249/mo → plan builder + Whop embedded checkout |
+| `/challenge` | `challenge.html` | Run the December $100K Vanquish challenge (ManyChat keyword PROP links here) | Get on Vanquish · code NOUR 50% off → vanquishtrader.co/nour/ |
 
-| Problem on the current site | What this page does instead |
-| --- | --- |
-| Phone first screen is the logo and a TradingView ticker of unrelated prices; no button in view | The headline, the 46-second video and the Join button all fit on the first screen of an iPhone 13 / Pixel 7 |
-| Video autoplays muted behind a "Your Video Is Playing, Click To Unmute" box (Vidalytics) | Self-hosted video with a cover frame; tapping plays it with sound. It loads only on tap |
-| 5.6 MB page, 220 images, TradingView + Vidalytics + Whop + Stripe + hCaptcha all loaded at once | About 1.5 MB on load; Whop/Stripe load only when someone touches a checkout button |
-| Only 3 bullet points describe the product | "This is what a signal looks like" (Nour's real Discord posts) and "Your day inside StockHours" (from the video: pre-market voice, Maki on SPY, option flow and news, 8pm ET lessons) |
-| 200 screenshots with no amounts, names or dates | Ticker of real member wins; Mohammed S.'s $7,100 posted-wins statement; 24 captioned receipts; 12 testimonials |
-| No Vanquish offer: someone who won't pay $249 can only leave | Vanquish "Trade the alerts on someone else's money" section with the $300K+ claim, 4 payout cards and the NOUR code |
-| No FAQ or objection handling | 9-question FAQ, starting with "Is it worth $249 a month?" and "Is this for beginners?" |
-| No sticky button on phones; on phones the plan picker comes after the description | Sticky price + Join bar; the plan builder comes before the comparison table |
+## Copy rules (Dec 11 brief)
+
+- No hyphens or dashes in visible copy ("premarket", "1 on 1", "full time"). The footer's full legal disclosure is kept as is.
+- Banned words: unlock, transform, blueprint, system, level up, financial freedom, limited time, tape, sidelines.
+- No income claims, guarantees or fake urgency. The real Dec 31 countdown is fine.
+- Vanquish is "a partner firm" or just "Vanquish". Never say Nour helped build it. No "affiliate" wording outside the footer disclosure.
+- Testimonials: first name + last initial. Use the approved, trimmed excerpts only; never the raw Discord screenshots.
+- Community payouts figure: $600K+.
+
+## Hero A/B variants
+
+Both pages carry two hero versions. The default ("More Nour") shows normally; add `?hero=b` to the URL for the clean alternate. Elements are marked `data-variant="a"` / `data-variant="b"`, and an inline script in `<head>` sets `html[data-hero="b"]` before first paint, so there's no flash. Point an ad set or a split test at `?hero=b` to compare.
 
 ## December 2026 challenge (temporary)
 
-A slim banner at the very top of the page explains the challenge in one line and jumps to the `#challenge` section, which sits right after the hero and ticker. The StockHours hero stays the first screen. Runs until Dec 31, 2026, 4:00 PM ET. `nourtrades.com/challenge` (for ManyChat) is rewritten to the home page in `vercel.json`; the page then shows `/#challenge` in the address bar, keeps any UTM params and scrolls straight to the section. The phone sticky bar hides while the section is on screen.
+`/challenge` is its own page (`challenge.html`, served by the rewrite in `vercel.json`). The homepage only has the slim top bar linking to it, plus the "See the board" link in the Vanquish FAQ answer. Runs until Dec 31, 2026, 4:00 PM ET.
+
+Challenge page order: small StockHours logo (links to `/`, no other nav) · 1. hero with countdown and the Vanquish button · 2. leaderboard · 3. how it works · 4. prize cards + ladder · 5. proof: "$600K+ paid out", Andrew H. (with his payout cards) and Valeriia K. testimonial cards, the Vanquish payout tiles · 6. rules · 7. final button + email capture · 8. disclosures and footer.
 
 | File | What it holds |
 | --- | --- |
 | `data/challenge.json` | **All** leaderboard and prize data: `endsAt`, `updatedAt`, `weeks`, `single`, `total`, `prizes` |
 | `assets/challenge-data.js` | The only code that reads the data (`window.ChallengeData.load()`); swap the JSON for an API or Google Sheet here |
-| `assets/challenge.js` | Countdown, `/challenge` URL cleanup, leaderboards (tabs on phones, month and week toggle), prize ladder |
-| `assets/styles.css` | Block marked `December 2026 challenge` at the end |
+| `challenge.html` | The page |
+| `assets/challenge.js` | Countdown, leaderboards (tabs on phones, month and week toggle), prize ladder |
+| `assets/signup.js` | "Get leaderboard updates" email capture (see below) |
+| `assets/styles.css` | Blocks marked `December 2026 challenge` and `/challenge page` |
 
 ### Updating the leaderboard
 
@@ -45,35 +54,28 @@ Edit `data/challenge.json` and deploy (or edit it on GitHub; Vercel redeploys on
 - An empty list shows "First payouts land soon. Check back after the close."
 - To use a Google Sheet or an API instead, change `SOURCE` / `fetchRaw()` in `assets/challenge-data.js` to return the same shape.
 
+### Email capture ("Get leaderboard updates")
+
+The form in section 7 of `challenge.html` stays **hidden until it has somewhere to send emails**. Set `data-endpoint` on `<form data-signup>` to the URL the existing PROP email capture posts to (your email tool's form or webhook URL). On submit it POSTs JSON `{ "email", "tag": "challenge_prospect", "tags": ["challenge_prospect"], "source": "nourtrades.com/challenge" }`, shows a confirmation, and fires Meta `Lead` / Google `generate_lead`. If your tool needs a different body (form fields, an API key header), adjust `assets/signup.js`. Never put a secret key in it, because it ships to the browser.
+
 ### Reverting after the challenge
 
-1. `index.html`: delete the `December 2026 challenge banner` link at the top of `<body>`, everything between `DECEMBER 2026 CHALLENGE` and `END DECEMBER 2026 CHALLENGE`, and the two `challenge*.js` script tags. Drop the last sentence of the meta description.
-2. `assets/styles.css`: delete the `December 2026 challenge` block at the end.
-3. `assets/app.js`: remove `"challenge"` from the sticky bar's `watched` list.
-4. Delete `assets/challenge.js`, `assets/challenge-data.js` and `data/`, and remove the `/challenge` rewrite and `/data` header from `vercel.json` (or point `/challenge` at a results page).
+1. `index.html`: delete the `December 2026 challenge bar` link at the top of `<body>` and the "See the board" sentence in the Vanquish FAQ answer.
+2. Point `/challenge` at a results page, or delete `challenge.html`, `assets/challenge*.js`, `assets/signup.js` and `data/` and remove the `/challenge` rewrites and the `/data` header from `vercel.json`.
+3. `assets/styles.css`: delete the `December 2026 challenge` and `/challenge page` blocks.
 
-Or `git revert` the commit that added the challenge.
+## Homepage order
 
-## Page order
-
-0. December challenge banner (links to `#challenge`), until Dec 31
-1. Proof bar (★ 4.9, 729 reviews)
-2. Hero: headline, video, Join button, price
-3. Ticker of member wins
-3a. December 2026 challenge (`#challenge`), until Dec 31
-4. What a signal looks like (Nour's posts)
-5. Your day inside StockHours (timeline)
-6. One member, 23 days, $7,100 (statement)
-7. Receipts wall + testimonials
-8. The youngest kid on Wall Street (photos)
-9. Same market, different seat (on your own vs StockHours)
-10. Three steps
-11. Plan builder + comparison table (`#join`), opening Whop checkout in a dialog
-12. Vanquish Trader / code NOUR (`#funded`)
-13. Free Discord
-14. FAQ
-15. Close + P.S.
-16. Footer with the full legal disclosure from the current site
+0. Top bar: "December $100K challenge is live. See the board →" (links to `/challenge`), until Dec 31
+1. Hero: headline, 46 sec video, Join button, trust line (Instant access on Whop · Cancel anytime · ★ 4.9 from 729 reviews)
+2. What a signal looks like (Nour's posts)
+3. Your day inside StockHours (timeline)
+4. From the room: 8 receipt tiles + Adam, RoccoScalps and Brev testimonial cards
+5. The youngest kid on Wall Street (photos)
+6. Three steps + plan builder (`#join`), opening Whop checkout in a dialog
+7. FAQ
+8. Close: Join button + small "Not ready to pay?" link to Stock Hours Lite (`whop.com/c/stock-hours-lite/site-lite`)
+9. Footer with the full legal disclosure
 
 ## Tracking
 
@@ -85,9 +87,8 @@ Uses the same Meta Pixel (`881783226132391`) and Google Ads tag (`AW-226885992`)
 | Plans section scrolled into view | `ViewContent` | `view_item_list` |
 | Video played | `VideoPlay` (custom) | `video_start` |
 | Checkout opened (paid plan) | `InitiateCheckout` (value, USD) | `begin_checkout` |
-| Checkout opened (free Discord) | `Lead` | `generate_lead` |
 | Purchase completed (Whop `onComplete`) | `Purchase` (value, USD) | `purchase` |
-| Free Discord claimed | `CompleteRegistration` | `sign_up` |
+| Challenge email signup | `Lead` | `generate_lead` |
 | Vanquish button | `VanquishClick` (custom) | `vanquish_click` |
 | NOUR code copied | `CopyCode` (custom) | — |
 
@@ -95,14 +96,15 @@ To count purchases as Google Ads conversions, add a `send_to: "AW-226885992/<lab
 
 ## Files
 
-- `index.html` — the page
+- `index.html` — the Signals sales page (`/`)
+- `challenge.html` — the December challenge page (`/challenge`)
 - `thanks.html` — where Whop sends buyers after checkout
 - `assets/styles.css` — styles
-- `assets/app.js` — video, receipts, lightbox, plan builder, copy code, sticky bar, tracking
+- `assets/app.js` — video, lightbox, plan builder, sticky bar, tracking (both pages)
 - `assets/checkout.js` — Whop embedded checkout (plan IDs live here)
 - `assets/img/` — screenshots, photos, payout cards, signals, logo
 - `assets/video/vsl.mp4` — 1080p welcome video (8 MB)
-- `vercel.json` — cache headers
+- `vercel.json` — `/challenge` rewrite, cache headers
 
 ## Plans
 
@@ -112,11 +114,10 @@ To count purchases as Google Ads conversions, add a `send_to: "AW-226885992/<lab
 | Signals Chat · 3 months | $499.99 | `plan_rJGyBGGeKU3xL` |
 | VIP Bundle · Monthly | $275/mo | `plan_gSHcTOO8Tepwk` |
 | VIP Bundle · 3 months | $549.99 | `plan_ZRJSPKXw7ttxY` |
-| Free Discord | $0 | `plan_WafKE7MWvAvTm` |
 
 ## Deploy
 
-CSS and JS are cached by browsers for an hour, so `index.html` and `thanks.html` load them with a version tag (`styles.css?v=20261201`). When you change a CSS or JS file, bump that date in both files so visitors get the new version right away.
+CSS and JS are cached by browsers for an hour, so the pages load them with a version tag (`styles.css?v=20261211`). When you change a CSS or JS file, bump that date in `index.html`, `challenge.html` and `thanks.html` so visitors get the new version right away.
 
 
 1. Import this repo in Vercel (framework preset **Other**, no build command, output = repo root).

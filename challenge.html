@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The December $100K Challenge · StockHours</title>
+    <meta name="description" content="$100,000 in December. Biggest single Vanquish payout gets $10,000, most total payouts gets $10,000. Live leaderboard, ends Dec 31, 2026 at 4:00 PM ET." />
+    <link rel="canonical" href="https://nourtrades.com/challenge" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nourtrades.com/challenge" />
+    <meta property="og:title" content="$100,000 in December · the code NOUR challenge" />
+    <meta property="og:description" content="Get paid out on Vanquish this month and your payouts go on the board. Ends Dec 31, 2026 at 4:00 PM ET." />
+    <meta property="og:image" content="/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261211" />
+
+    <!-- Meta Pixel + Google Ads (same IDs as the current nourtrades.com) -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '881783226132391');
+      fbq('track', 'PageView');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-226885992');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-226885992"></script>
+    <!-- Hero A/B: the default is variant a; ?hero=b shows the clean alternate (CSS hides the other, no flash). -->
+    <script>if (/[?&]hero=b(&|$)/.test(location.search)) document.documentElement.setAttribute("data-hero", "b");</script>
+  </head>
+  <body class="page-challenge">
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=881783226132391&ev=PageView&noscript=1" /></noscript>
+
+    <!-- The December 2026 challenge, a standalone page (ManyChat keyword PROP links here). One primary button: Vanquish, code NOUR. -->
+    <header class="chx-head">
+      <div class="wrap">
+        <a class="brand chx-head__brand" href="/">
+          <img src="/assets/img/logo.webp" alt="" width="28" height="28" />
+          <span>StockHours</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="challenge" class="ch ch--page">
+      <!-- 1. HERO -->
+      <section class="wrap ch__hero" aria-labelledby="ch-title">
+        <p class="ch__eyebrow"><span class="ch__dot" aria-hidden="true"></span>December 2026</p>
+        <h1 class="h1 ch__title" id="ch-title"><span class="mark">$100,000</span> in December.</h1>
+        <p class="hero__sub ch__sub" data-variant="a">Right off the bat, here's how it works. Get paid out on Vanquish this month and your payouts go on the board. Biggest single payout, I'm sending you $10,000. Most total, another $10,000.</p>
+        <p class="hero__sub ch__sub" data-variant="b">Biggest single Vanquish payout this month gets $10,000 from me. Most total payouts gets $10,000. Another $80,000 in accounts, resets, 1 on 1s and Stock Hours months for the leaders.</p>
+
+        <div class="cta-row ch__cta">
+          <a class="btn btn--xl" href="https://www.vanquishtrader.co/nour/" target="_blank" rel="noopener" id="hero-cta" data-vq>Get on Vanquish · code NOUR 50% off <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="ch__clock" data-ch-clock data-ends="2026-12-31T16:00:00-05:00">
+          <div data-ch-live>
+            <p class="ch__clock-label">Ends Dec 31, 2026 at 4:00 PM ET</p>
+            <ol class="clock" data-ch-units aria-hidden="true">
+              <li><b data-u="d">0</b><span>days</span></li>
+              <li><b data-u="h">00</b><span>hours</span></li>
+              <li><b data-u="m">00</b><span>min</span></li>
+              <li><b data-u="s">00</b><span>sec</span></li>
+            </ol>
+            <noscript><style>.clock { display: none !important; }</style></noscript>
+          </div>
+          <p class="ch__closed" data-ch-closed hidden>Challenge closed. Final results below.</p>
+        </div>
+        <script>
+          /* Fill the countdown before first paint (no layout shift); assets/challenge.js keeps it ticking. */
+          (function (c) {
+            var left = Date.parse(c.getAttribute("data-ends")) - Date.now();
+            if (left <= 0) { c.querySelector("[data-ch-live]").hidden = true; c.querySelector("[data-ch-closed]").hidden = false; return; }
+            var s = Math.floor(left / 1000), p = function (n) { return n < 10 ? "0" + n : String(n); };
+            var v = { d: String(Math.floor(s / 86400)), h: p(Math.floor((s % 86400) / 3600)), m: p(Math.floor((s % 3600) / 60)), s: p(s % 60) };
+            for (var k in v) c.querySelector('[data-u="' + k + '"]').textContent = v[k];
+          })(document.currentScript.previousElementSibling);
+        </script>
+        <p class="facts">Payouts are counted from Vanquish data.</p>
+      </section>
+
+      <!-- 2. LEADERBOARD (unchanged component; data in data/challenge.json) -->
+      <section class="wrap ch__section ch__section--board" aria-label="Leaderboard">
+        <!-- leaderboards: data from data/challenge.json via assets/challenge-data.js -->
+        <div class="ch__board-head">
+          <div>
+            <h2 class="h3">The leaderboard</h2>
+            <p class="ch__updated" data-ch-updated>Last updated: no approved payouts posted yet</p>
+          </div>
+          <div class="ch__toggles" data-ch-period hidden>
+            <div class="seg" role="group" aria-label="Leaderboard period">
+              <button type="button" class="seg__btn" data-period="month" aria-pressed="true">This month</button>
+              <button type="button" class="seg__btn" data-period="week" aria-pressed="false">This week</button>
+            </div>
+            <div class="seg seg--weeks" role="group" aria-label="Week" data-ch-weeks hidden></div>
+          </div>
+        </div>
+
+        <div class="ch__tabs" role="tablist" aria-label="Leaderboards" hidden>
+          <button type="button" role="tab" id="ch-tab-single" data-tab="single" aria-controls="ch-board-single" aria-selected="true">Biggest Single Payout</button>
+          <button type="button" role="tab" id="ch-tab-total" data-tab="total" aria-controls="ch-board-total" aria-selected="false" tabindex="-1">Total Payouts</button>
+        </div>
+        <div class="ch__boards" data-ch-boards>
+          <div class="board" id="ch-board-single" role="tabpanel" aria-labelledby="ch-tab-single" data-board="single">
+            <div class="board__top">
+              <h3 class="board__title">Biggest Single Payout</h3>
+              <span class="board__period" data-board-period>All of December</span>
+            </div>
+            <table class="board__table" hidden>
+              <caption class="sr">Biggest single Vanquish payout, top 10</caption>
+              <thead><tr><th scope="col">Rank</th><th scope="col">Trader</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="board__empty">First payouts land soon. Check back after the close.</p>
+          </div>
+          <div class="board" id="ch-board-total" role="tabpanel" aria-labelledby="ch-tab-total" data-board="total">
+            <div class="board__top">
+              <h3 class="board__title">Total Payouts</h3>
+              <span class="board__period" data-board-period>All of December</span>
+            </div>
+            <table class="board__table" hidden>
+              <caption class="sr">Total Vanquish payouts, top 10</caption>
+              <thead><tr><th scope="col">Rank</th><th scope="col">Trader</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="board__empty">First payouts land soon. Check back after the close.</p>
+          </div>
+        </div>
+        <p class="ch__disclaimer">Individual results, verified by Vanquish. Most traders do not pass an evaluation. Trading involves risk. Prize values listed at retail.</p>
+      </section>
+
+      <!-- 3. HOW IT WORKS -->
+      <section class="wrap ch__section" aria-labelledby="ch-how">
+        <h2 class="h2 ch__h2" id="ch-how">How it works.</h2>
+        <ol class="steps steps--plain">
+          <li><p>Get a Vanquish account with code NOUR. It's 50% off.</p></li>
+          <li><p>Pass the evaluation and request your payouts like normal.</p></li>
+          <li><p>Every payout in December gets counted on the board straight from Vanquish data.</p></li>
+        </ol>
+      </section>
+
+      <!-- 4. PRIZE LADDER -->
+      <section class="wrap ch__section" aria-labelledby="ch-prizes">
+        <h2 class="h2 ch__h2" id="ch-prizes">The prizes.</h2>
+        <ul class="ch__prizes">
+          <li><b>$10,000</b><span class="ch__prize-kind">cash</span><span>Highest single Vanquish payout in December</span></li>
+          <li><b>$10,000</b><span class="ch__prize-kind">cash</span><span>Highest total Vanquish payouts in December</span></li>
+          <li><b>$80,000</b><span class="ch__prize-kind">in prizes</span><span>Vanquish accounts, reset credits, 1 on 1s with Nour and months in StockHours for weekly leaders and places 2 to 10 on both boards</span></li>
+        </ul>
+        <h3 class="h3 ch__h ch__h--ladder">Prize ladder</h3>
+        <div class="table-wrap">
+          <table class="ladder">
+            <caption class="sr">Prizes on both leaderboards</caption>
+            <thead><tr><th scope="col">Place</th><th scope="col">Prize</th><th scope="col">Value</th></tr></thead>
+            <tbody data-ch-prizes>
+              <tr><th scope="row">Weekly winners</th><td>Prize details load with the page</td><td class="ladder__value is-tba">To be announced</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. PROOF -->
+      <section class="wrap ch__section" aria-labelledby="ch-proof">
+        <h2 class="h2 ch__h2" id="ch-proof"><span class="money">$600K+</span> paid out to traders using code NOUR.</h2>
+        <div class="ch__proof-intro">
+          <p>Vanquish is an options prop firm we partner with. Pass one evaluation and trade an account up to <strong>$150K</strong>, keep <strong>100% of the profit</strong>, and request <strong>daily payouts</strong>. Since Vanquish launched its Rapid plans, traders using code NOUR have been paid <strong>over $600,000</strong>.</p>
+          <ul class="vq__facts">
+            <li><b>$79</b><span>Rapid from /mo, before NOUR</span></li>
+            <li><b>$150K</b><span>max account</span></li>
+            <li><b>100%</b><span>profit kept</span></li>
+            <li><b>Daily</b><span>payouts</span></li>
+          </ul>
+        </div>
+
+        <div class="tcards">
+          <figure class="tcard tcard--lead">
+            <figcaption class="tcard__who"><span class="tcard__avatar" aria-hidden="true">A</span><span><b>Andrew H.</b> · #1 on the December total payouts board</span></figcaption>
+            <blockquote class="tcard__quote"><p>"Tried trading a few years ago and ended up losing around 5k so I stopped trading but always kept up with Nour and would paper trade with him here and there. Saw Nour promoting Vanquish and the December payout challenge and figured why not give it another shot. Finally had a way to trade without risking what I used to. [...] I'm at $64,592 in payouts with 8.2k spent on accounts. [...] Still got a lot to learn and definitely not getting ahead of myself."</p></blockquote>
+            <ul class="tcard__strip" aria-label="Andrew H.'s Vanquish payout cards">
+                  <li><button type="button" class="vqcard" data-full="/assets/img/payouts/andrew-17354.webp" data-caption="Andrew H. · $17,354.60 Vanquish payout · Dec 7 · code NOUR">
+                    <img src="/assets/img/payouts/andrew-17354.webp" alt="Vanquish payout card: Andrew H. received $17,354.60 on Dec 7" width="960" height="540" loading="lazy" decoding="async" />
+                  </button></li>
+                  <li><button type="button" class="vqcard" data-full="/assets/img/payouts/andrew-14230.webp" data-caption="Andrew H. · $14,230.00 Vanquish payout · Dec 9 · code NOUR">
+                    <img src="/assets/img/payouts/andrew-14230.webp" alt="Vanquish payout card: Andrew H. received $14,230.00 on Dec 9" width="960" height="540" loading="lazy" decoding="async" />
+                  </button></li>
+                  <li><button type="button" class="vqcard" data-full="/assets/img/payouts/andrew-6203.webp" data-caption="Andrew H. · $6,203.40 Vanquish payout · Dec 4 · code NOUR">
+                    <img src="/assets/img/payouts/andrew-6203.webp" alt="Vanquish payout card: Andrew H. received $6,203.40 on Dec 4" width="960" height="540" loading="lazy" decoding="async" />
+                  </button></li>
+            </ul>
+          </figure>
+          <figure class="tcard">
+            <figcaption class="tcard__who"><span class="tcard__avatar" aria-hidden="true">V</span><span><b>Valeriia K.</b> · passed a Vanquish evaluation, Oct 2026</span></figcaption>
+            <blockquote class="tcard__quote"><p>"Just passed evaluation on Vanquish [...] in 3 days. First day blew 50k and 10k accounts but had a strong comeback. [...] 50k account didn't use more than 1,500 position, only one at a time. And it took me 30 trades in total. I think had only two losing positions, tops 380 loss."</p></blockquote>
+          </figure>
+        </div>
+
+        <h3 class="h3 ch__h ch__h--more">More payouts from code NOUR</h3>
+        <ul class="vq__cards vq__cards--row">
+          <li><button type="button" class="vqcard" data-full="/assets/img/payouts/payout-19873.webp" data-caption="Brian A. · $19,873 Vanquish payout · turned $125 into $19,873 · Oct 30, paid ~22 hrs after opening · code NOUR">
+            <img src="/assets/img/payouts/payout-19873.webp" alt="Vanquish payout card: Brian A. received $19,873 on Oct 30, paid ~22 hrs after opening" width="960" height="540" loading="lazy" decoding="async" />
+            <span class="vqcard__cap"><b>$19,873</b> Brian A. · $125 account</span>
+          </button></li>
+          <li><button type="button" class="vqcard" data-full="/assets/img/payouts/payout-12580.webp" data-caption="Brian A. · $12,580 Vanquish payout · turned $99 into $12,580 · Nov 5, paid 46 min after request · code NOUR">
+            <img src="/assets/img/payouts/payout-12580.webp" alt="Vanquish payout card: Brian A. received $12,580 on Nov 5, paid 46 min after request" width="960" height="540" loading="lazy" decoding="async" />
+            <span class="vqcard__cap"><b>$12,580</b> Brian A. · $99 account</span>
+          </button></li>
+          <li><button type="button" class="vqcard" data-full="/assets/img/payouts/payout-10780.webp" data-caption="Brian A. · $10,780 Vanquish payout · turned $159.20 into $10,780 · Nov 17, paid 3 hrs 28 min after request · code NOUR">
+            <img src="/assets/img/payouts/payout-10780.webp" alt="Vanquish payout card: Brian A. received $10,780 on Nov 17, paid 3 hrs 28 min after request" width="960" height="540" loading="lazy" decoding="async" />
+            <span class="vqcard__cap"><b>$10,780</b> Brian A. · $159.20 account</span>
+          </button></li>
+          <li><button type="button" class="vqcard" data-full="/assets/img/payouts/payout-8075.webp" data-caption="@996turbo · $8,075 Vanquish payout · turned $99 into $8,075 · Oct 26, paid 12 min after opening · code NOUR">
+            <img src="/assets/img/payouts/payout-8075.webp" alt="Vanquish payout card: @996turbo received $8,075 on Oct 26, paid 12 min after opening" width="960" height="540" loading="lazy" decoding="async" />
+            <span class="vqcard__cap"><b>$8,075</b> @996turbo · $99 account</span>
+          </button></li>
+        </ul>
+        <p class="fine">Individual experiences shared in the Stock Hours Discord. Not typical. Most traders do not pass an evaluation. Vanquish accounts are simulated. Trading involves risk.</p>
+            <p class="fine">Vanquish Trader is a third party company, not operated by StockHours LLC, and StockHours may earn a commission when you buy through this link. Vanquish accounts are simulated. Payouts are performance based rewards, not investment returns. Payouts shown are real results from traders who used code NOUR but are not typical. Many traders don't pass an evaluation.</p>
+      </section>
+
+      <!-- 6. RULES -->
+      <section class="wrap wrap--narrow ch__section" aria-labelledby="ch-rules">
+        <h2 class="h2 ch__h2" id="ch-rules">Rules.</h2>
+        <div class="faq ch__rules">
+          <details>
+            <summary>What counts as total payouts?</summary>
+            <p>Every approved Vanquish payout you receive from Dec 1 to Dec 31, 2026, added together. The challenge closes Dec 31 at 4:00 PM ET.</p>
+          </details>
+          <details>
+            <summary>Do the normal Vanquish rules still apply?</summary>
+            <p>Yes. Every Vanquish rule applies, including drawdown and the consistency rule. A payout has to be approved by Vanquish to count.</p>
+          </details>
+          <details>
+            <summary>Where does the leaderboard come from?</summary>
+            <p>Straight from Vanquish payout data. Screenshots are not accepted and do not count.</p>
+          </details>
+          <details>
+            <summary>How do the weeks work?</summary>
+            <p>Weekly leaders are counted for Dec 1 to 4, Dec 7 to 11, Dec 14 to 18 and Dec 21 to 31, all in Eastern time.</p>
+          </details>
+          <details>
+            <summary>Can one trader win both $10,000 prizes?</summary>
+            <p>Yes. If the same trader has the biggest single payout and the most total payouts, they win both.</p>
+          </details>
+          <details>
+            <summary>Who is not eligible?</summary>
+            <p>Nour and his team are not eligible.</p>
+          </details>
+          <details>
+            <summary>When are winners contacted?</summary>
+            <p>Winners are contacted after Dec 31.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 7. FINAL CTA + EMAIL CAPTURE -->
+      <section class="wrap wrap--narrow ch__section ch__final" aria-labelledby="ch-final">
+        <h2 class="h2 ch__h2" id="ch-final">The board closes Dec 31 at 4:00 PM ET.</h2>
+        <div class="cta-row ch__cta">
+          <a class="btn btn--xl" href="https://www.vanquishtrader.co/nour/" target="_blank" rel="noopener" id="closing-cta" data-vq>Get on Vanquish · code NOUR 50% off <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <!-- Email capture. Hidden until data-endpoint is set (see README): signups POST as JSON with the tag challenge_prospect. -->
+        <form class="signup" data-signup data-endpoint="" data-tag="challenge_prospect" hidden novalidate>
+          <h3 class="signup__title" id="signup-title">Get leaderboard updates</h3>
+          <p class="signup__copy">Want the board when it changes? Drop your email and I'll send the leaderboard every time someone takes the lead.</p>
+          <div class="signup__row">
+            <label class="sr" for="signup-email">Email</label>
+            <input class="signup__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required />
+            <button type="submit" class="signup__btn">Send me updates</button>
+          </div>
+          <p class="signup__msg" data-signup-msg role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap wrap--narrow">
+        <div class="footer__brand">
+          <img src="/assets/img/logo.webp" alt="" width="28" height="28" loading="lazy" />
+          <span>StockHours</span>
+        </div>
+        <p><a href="https://whop.com/joined/stock-hours/?tab=about" target="_blank" rel="noreferrer">StockHours on Whop</a> · <a href="https://whop.com/blog/stock-hours-review/" target="_blank" rel="noreferrer">Whop's StockHours review</a></p>
+        <details class="disclosure">
+          <summary>Full disclosure</summary>
+          <p>* These results are for illustrative purposes only based on past results. Actual results may vary based on individual performance, market conditions, and consistency. Day trading involves risk.</p>
+          <p>This website is operated and maintained by StockHours LLC. Use of the website is governed by its Terms of Service and Privacy Policy. We use cookies to help improve, promote, and protect our services. By continuing to use this site, you agree to our terms of service and privacy policy.</p>
+          <p>This site is not a part of the YouTube, Bing, Google, or Facebook websites; Google Inc., Microsoft Inc., or Meta Inc. Additionally, this site is NOT endorsed by YouTube, Google, Bing, or Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc. YOUTUBE is a trademark of GOOGLE Inc. BING is a trademark of MICROSOFT Inc.</p>
+          <p>MULTI-LEVEL MARKETING: This program is NOT a multi-level or network marketing firm. Any individual, without any payment by participants, can become a part of the referral program by creating a free account online. Case reference: Koscot Interplanetary, Inc., 86 F.T.C. 1106, 1181 (1975).</p>
+          <p>BUSINESS OPPORTUNITY: StockHours LLC and associated training are NOT considered an income or business opportunity according to the Business Opportunity Rule § 437.1m. This states "that advertising and general advice about business development and training shall not be considered as 'providing locations, outlets, accounts, or customers.'"</p>
+          <p>INCOME DISCLAIMER: Although we make every effort to accurately represent the services and/or products presented on this website, StockHours LLC makes no assurance, representation, or promise regarding future earnings or income, or that you will make any specific amount of money, or any money at all, or that you will not lose money. Earnings or income statements, or examples of earnings or income, represent estimates of what you may earn; however, there is no promise or guarantee that you may experience the same level of earnings or income. There is no assurance that any prior success or past results regarding earnings or income may be an indication of your future success or results.</p>
+          <p>DISCLAIMER: StockHours LLC is an education company. We do not sell a business opportunity, "get rich quick" program, or money-making system. We believe that with education, individuals can be better prepared to make investment decisions, but we do not guarantee success in our training. We do not make earnings claims, efforts claims, or claims that our training will make you any money. All material is intellectual property and protected by copyright. Any duplication, reproduction, or distribution is strictly prohibited.</p>
+          <p>Statements and depictions are the opinions, findings, or experiences of individuals who generally have purchased education and training. Results vary, are not typical, and rely on individual effort, time, and skill, as well as unknown conditions and other factors. Screenshots show winning trades members chose to post; they do not show members' full trading history or losses. We do not measure earnings or financial performance. Instead, we track completed transactions and satisfaction of services by voluntary surveys. We may link to content or refer to content and/or services created by or provided by third parties that are not affiliated with StockHours LLC. We are not responsible for such content and do not endorse or approve it. We may provide services by or refer you to third-party businesses. Some of these businesses may have common interest and ownership with StockHours LLC.</p>
+          <p>Vanquish Trader is a third-party company not operated by StockHours LLC. Its products are subject to its own rules and terms. StockHours may earn a commission on purchases made through its links.</p>
+          <p>Day trading is risky, and most day traders lose. <a href="https://www.investor.gov/additional-resources/spotlight/directors-take/thinking-day-trading-know-risks" target="_blank" rel="noreferrer">Know the risks</a>.</p>
+        </details>
+        <p>Copyright 2026 © StockHours LLC. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Screenshot lightbox -->
+    <dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+      <div class="lightbox__frame">
+        <img id="lightbox-img" class="lightbox__img" alt="" />
+        <div class="lightbox__bar">
+          <div class="lightbox__nav">
+            <button type="button" class="icon-btn" data-lb-prev aria-label="Previous">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button type="button" class="icon-btn" data-lb-next aria-label="Next">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <span id="lightbox-caption" class="lightbox__caption"></span>
+          <button type="button" class="icon-btn" data-lb-close aria-label="Close">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+
+    <script src="/assets/challenge-data.js?v=20261211" defer></script>
+    <script src="/assets/challenge.js?v=20261211" defer></script>
+    <script src="/assets/signup.js?v=20261211" defer></script>
+    <script src="/assets/app.js?v=20261211" defer></script>
+  </body>
+</html>
