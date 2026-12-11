@@ -1,6 +1,6 @@
 {
   "endsAt": "2026-12-31T16:00:00-05:00",
-  "updatedAt": "2026-12-10T15:06:00-05:00",
+  "updatedAt": "2026-12-11T14:33:00-05:00",
   "weeks": [
     {
       "id": "w1",
@@ -51,23 +51,68 @@
       },
       {
         "rank": 5,
-        "handle": "Andrew H.",
-        "amount": 7405.0
+        "handle": "Liam O.",
+        "amount": 7710.0
       },
       {
         "rank": 6,
         "handle": "Andrew H.",
-        "amount": 6283.0
+        "amount": 7405.0
       },
       {
         "rank": 7,
         "handle": "Andrew H.",
-        "amount": 6203.4
+        "amount": 6283.0
       },
       {
         "rank": 8,
+        "handle": "Andrew H.",
+        "amount": 6203.4
+      },
+      {
+        "rank": 9,
+        "handle": "Waddah M.",
+        "amount": 5225.0
+      },
+      {
+        "rank": 10,
+        "handle": "Waddah M.",
+        "amount": 5000.0
+      },
+      {
+        "rank": 11,
+        "handle": "Waddah M.",
+        "amount": 4278.0
+      },
+      {
+        "rank": 12,
+        "handle": "Liam O.",
+        "amount": 4030.0
+      },
+      {
+        "rank": 13,
+        "handle": "Dorian F.",
+        "amount": 3840.0
+      },
+      {
+        "rank": 14,
         "handle": "Liam O.",
         "amount": 3402.0
+      },
+      {
+        "rank": 15,
+        "handle": "Waddah M.",
+        "amount": 3000.0
+      },
+      {
+        "rank": 16,
+        "handle": "Liam O.",
+        "amount": 2190.5
+      },
+      {
+        "rank": 17,
+        "handle": "Andrew H.",
+        "amount": 1145.0
       }
     ],
     "weeks": {
@@ -101,18 +146,63 @@
         },
         {
           "rank": 5,
-          "handle": "Andrew H.",
-          "amount": 7405.0
+          "handle": "Liam O.",
+          "amount": 7710.0
         },
         {
           "rank": 6,
           "handle": "Andrew H.",
-          "amount": 6283.0
+          "amount": 7405.0
         },
         {
           "rank": 7,
+          "handle": "Andrew H.",
+          "amount": 6283.0
+        },
+        {
+          "rank": 8,
+          "handle": "Waddah M.",
+          "amount": 5225.0
+        },
+        {
+          "rank": 9,
+          "handle": "Waddah M.",
+          "amount": 5000.0
+        },
+        {
+          "rank": 10,
+          "handle": "Waddah M.",
+          "amount": 4278.0
+        },
+        {
+          "rank": 11,
+          "handle": "Liam O.",
+          "amount": 4030.0
+        },
+        {
+          "rank": 12,
+          "handle": "Dorian F.",
+          "amount": 3840.0
+        },
+        {
+          "rank": 13,
           "handle": "Liam O.",
           "amount": 3402.0
+        },
+        {
+          "rank": 14,
+          "handle": "Waddah M.",
+          "amount": 3000.0
+        },
+        {
+          "rank": 15,
+          "handle": "Liam O.",
+          "amount": 2190.5
+        },
+        {
+          "rank": 16,
+          "handle": "Andrew H.",
+          "amount": 1145.0
         }
       ],
       "w3": [],
@@ -124,12 +214,22 @@
       {
         "rank": 1,
         "handle": "Andrew H.",
-        "amount": 64592.2
+        "amount": 65737.2
       },
       {
         "rank": 2,
         "handle": "Liam O.",
-        "amount": 30622.0
+        "amount": 44552.5
+      },
+      {
+        "rank": 3,
+        "handle": "Waddah M.",
+        "amount": 17503.0
+      },
+      {
+        "rank": 4,
+        "handle": "Dorian F.",
+        "amount": 3840.0
       }
     ],
     "weeks": {
@@ -144,12 +244,22 @@
         {
           "rank": 1,
           "handle": "Andrew H.",
-          "amount": 58388.8
+          "amount": 59533.8
         },
         {
           "rank": 2,
           "handle": "Liam O.",
-          "amount": 30622.0
+          "amount": 44552.5
+        },
+        {
+          "rank": 3,
+          "handle": "Waddah M.",
+          "amount": 17503.0
+        },
+        {
+          "rank": 4,
+          "handle": "Dorian F.",
+          "amount": 3840.0
         }
       ],
       "w3": [],
